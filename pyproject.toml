@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inference-factory-sim"
+version = "0.1.0"
+description = "A trace-driven simulator for high-utilization MoE inference economics."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Inference Factory contributors"}]
+dependencies = []
+
+[project.scripts]
+inference-factory = "inference_factory.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+

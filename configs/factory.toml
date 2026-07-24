@@ -1,0 +1,54 @@
+name = "factory"
+prefill_gpus = 32
+decode_gpus = 320
+gpu_capex_usd = 20000.0
+gpu_power_kw = 0.70
+electricity_usd_per_kwh = 0.08
+useful_life_years = 5.0
+target_utilization = 0.90
+
+base_prefill_tps_per_gpu = 4000.0
+base_decode_tps_per_gpu = 700.0
+saturation_sequences_per_gpu = 48
+routed_experts = 256
+experts_per_token = 8
+
+kv_bytes_per_token = 576
+hbm_cache_gib = 0.25
+dram_cache_gib = 1.0
+nvme_cache_gib = 64.0
+hbm_bandwidth_gib_s = 2000.0
+dram_bandwidth_gib_s = 80.0
+nvme_bandwidth_gib_s = 12.0
+
+cache_hit_input_usd_per_million = 0.0028
+cache_miss_input_usd_per_million = 0.14
+output_usd_per_million = 0.28
+
+[workload]
+requests = 20000
+arrival_rate_rps = 100.0
+mean_prompt_tokens = 8000
+mean_output_tokens = 900
+shared_prefix_fraction = 0.65
+mean_shared_prefix_tokens = 6000
+hot_prefixes = 128
+user_stream_tps = 32.0
+seed = 7
+
+[optimizations]
+continuous_batching = true
+prefill_decode_disaggregation = true
+tiered_kv_cache = true
+speculative_decoding = true
+workload_aware_speculation = true
+expert_replication = true
+communication_overlap = true
+low_precision = true
+fused_kernels = true
+draft_tokens = 3
+redundant_experts = 32
+low_precision_gain = 1.45
+fused_kernel_gain = 1.15
+overlap_gain = 1.12
+

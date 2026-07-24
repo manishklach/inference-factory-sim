@@ -1,0 +1,39 @@
+name = "conservative"
+prefill_gpus = 32
+decode_gpus = 320
+gpu_capex_usd = 25000.0
+gpu_power_kw = 0.75
+electricity_usd_per_kwh = 0.12
+useful_life_years = 3.0
+target_utilization = 0.75
+base_prefill_tps_per_gpu = 3500.0
+base_decode_tps_per_gpu = 600.0
+saturation_sequences_per_gpu = 48
+
+[workload]
+requests = 20000
+arrival_rate_rps = 65.0
+mean_prompt_tokens = 8000
+mean_output_tokens = 900
+shared_prefix_fraction = 0.40
+mean_shared_prefix_tokens = 5000
+hot_prefixes = 256
+user_stream_tps = 32.0
+seed = 11
+
+[optimizations]
+continuous_batching = true
+prefill_decode_disaggregation = true
+tiered_kv_cache = true
+speculative_decoding = true
+workload_aware_speculation = false
+expert_replication = true
+communication_overlap = true
+low_precision = true
+fused_kernels = true
+draft_tokens = 2
+redundant_experts = 16
+low_precision_gain = 1.30
+fused_kernel_gain = 1.10
+overlap_gain = 1.08
+
